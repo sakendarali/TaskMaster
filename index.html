@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Task Manager — Academic Productivity Suite</title>
+  <meta name="description" content="Professional student task manager, course organizer, deadline tracker, calendar, study planner, and academic productivity analytics.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/style.css?v=6">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=6">
+</head>
+<body>
+  <!-- Public Home / Landing Page -->
+  <div id="home-page" class="home-page">
+    <header class="home-nav">
+      <div class="home-nav-inner">
+        <a href="#home" class="brand home-brand" onclick="app.showHomePage(); return false;">
+          <div class="brand-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+          </div>
+          <span class="brand-text">Task<span>Master</span></span>
+        </a>
+
+        <nav class="home-nav-links" aria-label="Home navigation">
+          <a href="#home-features">Features</a>
+          <a href="#home-workflow">How It Works</a>
+          <a href="#home-cta">Demo</a>
+        </nav>
+
+        <div class="home-nav-actions">
+          <button type="button" class="icon-btn" onclick="app.toggleTheme()" aria-label="Toggle Light/Dark Theme" title="Toggle Theme">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          </button>
+          <button type="button" class="btn-primary home-btn-sm" onclick="app.openLoginScreen()">Sign In</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="home-hero" id="home">
+        <div class="home-container home-hero-grid">
+          <div class="home-hero-copy">
+            <div class="home-badge">Student Productivity Suite</div>
+            <h1 class="home-hero-title">Stay ahead of every <span>deadline</span>, lecture, and study session.</h1>
+            <p class="home-hero-subtitle">
+              TaskMaster brings your university courses, assignments, academic calendar, Pomodoro timer, and progress analytics into one fast, offline-ready workspace.
+            </p>
+            <div class="home-hero-actions">
+              <button type="button" class="btn-primary home-btn-lg" onclick="app.openLoginScreen()">
+                <span>Sign In</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
+            <div class="home-hero-meta">
+              <span>✓ No setup required</span>
+              <span>✓ Dark & Light themes</span>
+              <span>✓ Works offline (PWA)</span>
+            </div>
+          </div>
+
+          <div class="home-preview-card" aria-hidden="true">
+            <div class="home-preview-top">
+              <div class="home-preview-dots"><span></span><span></span><span></span></div>
+              <span class="home-preview-label">TaskMaster • Dashboard Preview</span>
+            </div>
+            <div class="home-preview-body">
+              <div class="home-preview-greeting">
+                <div>
+                  <div class="home-preview-hi">Welcome back, Sakendar!</div>
+                  <div class="home-preview-sub">Junior (Semester 5) • Computer Science & Applied Mathematics</div>
+                </div>
+                <span class="home-preview-streak">5-Day Streak</span>
+              </div>
+
+              <div class="home-preview-stats">
+                <div class="home-preview-stat">
+                  <span>Courses</span>
+                  <strong>5</strong>
+                </div>
+                <div class="home-preview-stat">
+                  <span>Tasks</span>
+                  <strong>8</strong>
+                </div>
+                <div class="home-preview-stat">
+                  <span>Weekly Goal</span>
+                  <strong>15h</strong>
+                </div>
+              </div>
+
+              <div class="home-preview-progress">
+                <div class="home-preview-progress-row">
+                  <span>Semester Progress</span>
+                  <strong>25%</strong>
+                </div>
+                <div class="home-preview-bar"><span style="width: 25%"></span></div>
+              </div>
+
+              <div class="home-preview-list">
+                <div class="home-preview-item">
+                  <span class="home-dot danger"></span>
+                  <span class="home-preview-item-title">Problem Set: Eigenvalues & PCA</span>
+                  <span class="home-preview-tag">MATH 240</span>
+                </div>
+                <div class="home-preview-item">
+                  <span class="home-dot warning"></span>
+                  <span class="home-preview-item-title">Graph Traversal Lab Implementation</span>
+                  <span class="home-preview-tag">CS 301</span>
+                </div>
+                <div class="home-preview-item">
+                  <span class="home-dot success"></span>
+                  <span class="home-preview-item-title">Matrix Inverses & Orthogonality</span>
+                  <span class="home-preview-tag">Done</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section class="home-section" id="home-features">
+        <div class="home-container">
+          <div class="home-section-header">
+            <h2>Everything you need for a focused semester</h2>
+            <p>Built with pure modern web technology—zero clutter, instant response, and complete control over your academic schedule.</p>
+          </div>
+
+          <div class="home-features-grid">
+            <article class="home-feature-card">
+              <div class="home-feature-icon primary">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </div>
+              <h3>Tasks & Kanban Board</h3>
+              <p>Switch between sortable tables and drag-and-drop Kanban columns with priorities, tags, and instant search.</p>
+            </article>
+
+            <article class="home-feature-card">
+              <div class="home-feature-icon info">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </div>
+              <h3>Course Directory</h3>
+              <p>Organize subjects with color-coded badges, instructor details, syllabus notes, and live workload metrics.</p>
+            </article>
+
+            <article class="home-feature-card">
+              <div class="home-feature-icon warning">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <h3>Academic Calendar</h3>
+              <p>View deadlines in Month or Week layouts and click any day to quickly schedule a new assignment.</p>
+            </article>
+
+            <article class="home-feature-card">
+              <div class="home-feature-icon success">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <h3>Study Planner & Pomodoro</h3>
+              <p>Schedule deep-work blocks and run a circular Pomodoro timer with subtle synthesized audio chimes.</p>
+            </article>
+
+            <article class="home-feature-card">
+              <div class="home-feature-icon primary">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              </div>
+              <h3>Reports & Analytics</h3>
+              <p>Track weekly study hours, task status breakdown, and workload by course with crisp Canvas charts.</p>
+            </article>
+
+            <article class="home-feature-card">
+              <div class="home-feature-icon info">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </div>
+              <h3>Offline PWA & Exports</h3>
+              <p>Install as a desktop or mobile app, keep data locally, and export backups anytime to JSON or CSV.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Workflow Section -->
+      <section class="home-section home-section-subtle" id="home-workflow">
+        <div class="home-container">
+          <div class="home-section-header">
+            <h2>Simple 3-step academic workflow</h2>
+            <p>Go from cluttered syllabi to a clear daily plan in minutes.</p>
+          </div>
+
+          <div class="home-steps-grid">
+            <div class="home-step-card">
+              <div class="home-step-num">01</div>
+              <h3>Organize your courses</h3>
+              <p>Add your semester subjects with color tags, faculty info, and workload targets.</p>
+            </div>
+            <div class="home-step-card">
+              <div class="home-step-num">02</div>
+              <h3>Schedule tasks & study blocks</h3>
+              <p>Capture assignments, set due dates and priorities, and plan focused Pomodoro sessions.</p>
+            </div>
+            <div class="home-step-card">
+              <div class="home-step-num">03</div>
+              <h3>Track progress & finish strong</h3>
+              <p>Review streaks, completion rates, and analytics reports to stay consistently ahead.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Call to Action Section -->
+      <section class="home-section" id="home-cta">
+        <div class="home-container">
+          <div class="home-cta-banner">
+            <div>
+              <h2>Ready to organize your semester?</h2>
+              <p>Explore the live demo workspace with sample courses, assignments, and study logs—no account needed.</p>
+            </div>
+            <div class="home-cta-actions">
+              <button type="button" class="btn-primary home-btn-lg" onclick="app.openLoginScreen()">Sign In</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="home-footer">
+      <div class="home-container home-footer-inner">
+        <span><strong>TaskMaster</strong> — Student Task Manager</span>
+        <span>Built for focused academic productivity</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Demo Login Overlay -->
+  <div id="login-screen" class="login-screen hidden" role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <button type="button" class="icon-btn login-back-btn" onclick="app.closeLoginScreen()" aria-label="Back to Home" title="Back to Home">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+    </button>
+    <button type="button" class="icon-btn login-theme-toggle" onclick="app.toggleTheme()" aria-label="Toggle Light/Dark Theme" title="Toggle Theme">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+    </button>
+
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <span class="brand-text">Task<span>Master</span></span>
+      </div>
+
+      <h1 id="login-title" class="login-title">Welcome back</h1>
+      <p class="login-subtitle">Sign in to access your courses, assignments, and study planner.</p>
+
+      <div id="login-error" class="login-error" hidden></div>
+
+      <form id="login-form" onsubmit="app.handleDemoLogin(event)" autocomplete="off">
+        <div class="form-group">
+          <label for="login-email" class="form-label">Email Address</label>
+          <input type="email" id="login-email" class="form-input" placeholder="sakendar.ali@university.edu" required>
+        </div>
+        <div class="form-group">
+          <label for="login-password" class="form-label">Password</label>
+          <input type="password" id="login-password" class="form-input" placeholder="Enter your password" required>
+        </div>
+        <button type="submit" class="btn-primary login-submit-btn">Sign In</button>
+      </form>
+
+      <div class="login-divider"><span>or</span></div>
+
+      <button type="button" class="btn-secondary login-demo-btn" onclick="app.loginAsDemo()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+        <span>Continue as Demo Student</span>
+      </button>
+
+      <div class="login-demo-box">
+        <div class="login-demo-box-header">
+          <span>Demo Credentials</span>
+          <button type="button" class="login-fill-btn" onclick="app.fillDemoCredentials()">Auto-fill</button>
+        </div>
+        <div class="login-demo-row"><span>Email:</span> <code>sakendar.ali@university.edu</code></div>
+        <div class="login-demo-row"><span>Password:</span> <code>demo1234</code></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="app">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" onclick="app.toggleSidebar(false)"></div>
+
+    <!-- Application Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="brand" onclick="app.navigate('dashboard'); return false;">
+          <div class="brand-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+          </div>
+          <span class="brand-text">Task<span>Master</span></span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Core Workspace</div>
+        <a href="#dashboard" class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="#tasks" class="nav-item" data-view="tasks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Tasks & Assignments</span>
+          <span class="nav-badge danger" id="sidebar-pending-badge">0</span>
+        </a>
+        <a href="#courses" class="nav-item" data-view="courses">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Courses</span>
+          <span class="nav-badge" id="sidebar-courses-badge">0</span>
+        </a>
+        <a href="#calendar" class="nav-item" data-view="calendar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Calendar & Deadlines</span>
+        </a>
+        <a href="#study" class="nav-item" data-view="study">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Study & Pomodoro</span>
+        </a>
+
+        <div class="nav-section-title">Insights & System</div>
+        <a href="#analytics" class="nav-item" data-view="analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Reports & Analytics</span>
+        </a>
+        <a href="#settings" class="nav-item" data-view="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-snippet" onclick="app.navigate('settings')">
+          <div class="user-avatar" id="sidebar-avatar">SA</div>
+          <div class="user-info">
+            <span class="user-name" id="sidebar-username">Sakendar Ali</span>
+            <span class="user-role" id="sidebar-subtext">Junior (Semester 5) • Computer Science & Applied Mathematics</span>
+          </div>
+        </div>
+        <button type="button" class="sidebar-logout-btn" onclick="app.logout()" title="Sign Out">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Stage -->
+    <main class="app-main">
+      <!-- Top Navigation Bar -->
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle-btn" id="menu-toggle-btn" aria-label="Toggle navigation" onclick="app.toggleSidebar()">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          
+          <div class="search-container">
+            <span class="search-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </span>
+            <input type="text" id="global-search-input" class="search-input" placeholder="Search tasks, courses, notes..." autocomplete="off">
+            <span class="search-shortcut">/</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Keyboard shortcut helper -->
+          <button class="icon-btn" title="Keyboard Shortcuts (?)" onclick="app.openShortcutsModal()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </button>
+
+          <!-- Theme Toggle -->
+          <button class="icon-btn" id="theme-toggle-btn" title="Toggle Light/Dark Theme" onclick="app.toggleTheme()">
+            <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg id="theme-icon-moon" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+
+          <!-- Notifications Bell -->
+          <button class="icon-btn" id="notif-bell-btn" title="Notifications" onclick="notifications.togglePopover()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="badge-dot" id="notif-dot" style="display:none;"></span>
+          </button>
+
+          <!-- New Task CTA -->
+          <button class="btn-primary" onclick="tasks.openModal()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>New Task</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Notifications Popover Container -->
+      <div class="notifications-popover" id="notifications-popover">
+        <div class="notif-header">
+          <strong style="font-size:0.9rem;">Deadline Alerts</strong>
+          <button class="btn-secondary" style="padding:0.25rem 0.5rem;font-size:0.75rem;" onclick="notifications.requestBrowserPermission()">Enable Browser Alerts</button>
+        </div>
+        <div class="notif-list" id="notifications-list">
+          <!-- Populated by notifications.js -->
+        </div>
+      </div>
+
+      <!-- Main Body Views -->
+      <div class="content-body">
+        
+        <!-- ================= VIEW: DASHBOARD ================= -->
+        <section id="view-dashboard" class="view-section active">
+          <div class="page-header">
+            <div class="page-title-group">
+              <h1 id="dashboard-welcome">Welcome back, Sakendar!</h1>
+              <p class="page-subtitle" id="dashboard-date-str">Here is your academic overview and today's priority schedule.</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn-secondary" onclick="studyPlanner.openModal()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>Plan Study Session</span>
+              </button>
+              <button class="btn-primary" onclick="tasks.openModal()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>Add Assignment</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- KPI Metrics Row -->
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-info">
+                <span class="metric-label">Total Tasks</span>
+                <span class="metric-value" id="kpi-total-tasks">0</span>
+                <span class="metric-subtext" id="kpi-courses-count">Across all courses</span>
+              </div>
+              <div class="metric-icon-wrap indigo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-info">
+                <span class="metric-label">Pending</span>
+                <span class="metric-value" id="kpi-pending-tasks">0</span>
+                <span class="metric-subtext">Needs your focus</span>
+              </div>
+              <div class="metric-icon-wrap amber">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-info">
+                <span class="metric-label">Completed</span>
+                <span class="metric-value" id="kpi-completed-tasks">0</span>
+                <span class="metric-subtext" id="kpi-completion-rate">0% completion rate</span>
+              </div>
+              <div class="metric-icon-wrap emerald">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-info">
+                <span class="metric-label">Overdue</span>
+                <span class="metric-value" id="kpi-overdue-tasks">0</span>
+                <span class="metric-subtext" style="color:var(--danger)">Requires immediate action</span>
+              </div>
+              <div class="metric-icon-wrap rose">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard Grid -->
+          <div class="dashboard-grid">
+            <!-- Left Column: Upcoming Deadlines & Progress -->
+            <div class="dashboard-col">
+              <!-- Academic Progress Card -->
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <span>Academic Progress</span>
+                  </div>
+                  <span class="card-link" onclick="app.navigate('analytics')">View Reports &rarr;</span>
+                </div>
+                <div class="card-body">
+                  <div class="progress-container">
+                    <div class="progress-bar-wrap">
+                      <div class="progress-bar-fill" id="dashboard-progress-fill" style="width: 0%;"></div>
+                    </div>
+                    <div class="progress-labels">
+                      <span id="dashboard-progress-text">0 of 0 assignments finished</span>
+                      <strong id="dashboard-progress-pct" style="color:var(--primary);">0%</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Add Task -->
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    <span>Quick Task Capture</span>
+                  </div>
+                </div>
+                <div class="card-body" style="padding-bottom:1rem;">
+                  <form id="quick-add-form" class="quick-add-task" onsubmit="dashboard.handleQuickAdd(event)">
+                    <input type="text" id="quick-task-title" class="quick-add-input" placeholder="Type a task name and press Enter (e.g. Read Bio Ch. 4)..." required>
+                    <button type="submit" class="btn-primary" style="padding:0.6rem 1rem;">Add</button>
+                  </form>
+                </div>
+              </div>
+
+              <!-- Upcoming Deadlines Card -->
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <span>Upcoming Deadlines & Tasks</span>
+                  </div>
+                  <span class="card-link" onclick="app.navigate('tasks')">See all &rarr;</span>
+                </div>
+                <div class="card-body">
+                  <div class="task-list-mini" id="dashboard-upcoming-list">
+                    <!-- Populated by dashboard.js -->
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Today's Schedule & Activity -->
+            <div class="dashboard-col">
+              <!-- Streak & Goals Widget -->
+              <div class="streak-box">
+                <div class="streak-flame">&#128293;</div>
+                <div class="streak-text">
+                  <strong id="dashboard-streak-days">5-Day Active Streak!</strong>
+                  <span id="dashboard-study-hours-sub">12.5 hrs logged this week (Goal: 15h)</span>
+                </div>
+              </div>
+
+              <!-- Today's Study Schedule -->
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    <span>Today's Study Schedule</span>
+                  </div>
+                  <span class="card-link" onclick="app.navigate('study')">Planner &rarr;</span>
+                </div>
+                <div class="card-body">
+                  <div class="task-list-mini" id="dashboard-today-schedule">
+                    <!-- Populated by dashboard.js -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- Recent Activity Timeline -->
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    <span>Recent Activity</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="task-list-mini" id="dashboard-activity-feed">
+                    <!-- Populated by dashboard.js -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW: TASKS MANAGEMENT ================= -->
+        <section id="view-tasks" class="view-section">
+          <div class="page-header">
+            <div class="page-title-group">
+              <h1>Tasks & Assignments</h1>
+              <p class="page-subtitle">Track, filter, and organize coursework, exams, and project milestones.</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn-secondary" onclick="tasks.exportCSV()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Export CSV</span>
+              </button>
+              <button class="btn-primary" onclick="tasks.openModal()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>Add Assignment</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Task Controls Bar -->
+          <div class="tasks-control-bar">
+            <div class="tasks-filters">
+              <select id="task-filter-course" class="select-filter" onchange="tasks.applyFilters()">
+                <option value="all">All Courses</option>
+              </select>
+
+              <select id="task-filter-status" class="select-filter" onchange="tasks.applyFilters()">
+                <option value="all">All Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="in-progress">In Progress</option>
+                <option value="completed">Completed</option>
+                <option value="overdue">Overdue Only</option>
+              </select>
+
+              <select id="task-filter-priority" class="select-filter" onchange="tasks.applyFilters()">
+                <option value="all">All Priorities</option>
+                <option value="high">High Priority</option>
+                <option value="medium">Medium Priority</option>
+                <option value="low">Low Priority</option>
+              </select>
+
+              <select id="task-filter-type" class="select-filter" onchange="tasks.applyFilters()">
+                <option value="all">All Types</option>
+                <option value="assignment">Assignment</option>
+                <option value="exam">Exam</option>
+                <option value="quiz">Quiz</option>
+                <option value="project">Project</option>
+                <option value="reading">Reading</option>
+              </select>
+
+              <select id="task-sort-by" class="select-filter" onchange="tasks.applySort()">
+                <option value="dueDate">Sort by Due Date</option>
+                <option value="priority">Sort by Priority</option>
+                <option value="status">Sort by Status</option>
+                <option value="title">Sort by Title</option>
+              </select>
+            </div>
+
+            <!-- List vs Kanban View Toggle -->
+            <div class="view-toggle-group">
+              <button class="view-toggle-btn active" id="btn-toggle-list" onclick="tasks.switchView('list')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                <span>List</span>
+              </button>
+              <button class="view-toggle-btn" id="btn-toggle-kanban" onclick="tasks.switchView('kanban')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="5" height="18" rx="1"/><rect x="10" y="3" width="5" height="12" rx="1"/><rect x="17" y="3" width="5" height="15" rx="1"/></svg>
+                <span>Kanban Board</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Table / List Container -->
+          <div id="tasks-list-container" class="tasks-table-wrapper">
+            <table class="tasks-table">
+              <thead>
+                <tr>
+                  <th style="width:40px;"></th>
+                  <th>Assignment / Task</th>
+                  <th>Course</th>
+                  <th>Priority</th>
+                  <th>Due Date & Time</th>
+                  <th>Type</th>
+                  <th>Status</th>
+                  <th style="text-align:right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tasks-table-body">
+                <!-- Populated by tasks.js -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Kanban Container -->
+          <div id="tasks-kanban-container" class="kanban-board" style="display:none;">
+            <!-- Column: Pending -->
+            <div class="kanban-column" id="kanban-col-pending" ondragover="tasks.onDragOver(event)" ondragleave="tasks.onDragLeave(event)" ondrop="tasks.onDrop(event, 'pending')">
+              <div class="kanban-header">
+                <span class="kanban-title">
+                  <span style="color:var(--text-muted);">&#9679;</span>
+                  <span>To Do / Pending</span>
+                </span>
+                <span class="kanban-count" id="kanban-count-pending">0</span>
+              </div>
+              <div class="kanban-cards-container" id="kanban-cards-pending"></div>
+            </div>
+
+            <!-- Column: In Progress -->
+            <div class="kanban-column" id="kanban-col-in-progress" ondragover="tasks.onDragOver(event)" ondragleave="tasks.onDragLeave(event)" ondrop="tasks.onDrop(event, 'in-progress')">
+              <div class="kanban-header">
+                <span class="kanban-title">
+                  <span style="color:var(--info);">&#9679;</span>
+                  <span>In Progress</span>
+                </span>
+                <span class="kanban-count" id="kanban-count-in-progress">0</span>
+              </div>
+              <div class="kanban-cards-container" id="kanban-cards-in-progress"></div>
+            </div>
+
+            <!-- Column: Completed -->
+            <div class="kanban-column" id="kanban-col-completed" ondragover="tasks.onDragOver(event)" ondragleave="tasks.onDragLeave(event)" ondrop="tasks.onDrop(event, 'completed')">
+              <div class="kanban-header">
+                <span class="kanban-title">
+                  <span style="color:var(--success);">&#9679;</span>
+                  <span>Completed</span>
+                </span>
+                <span class="kanban-count" id="kanban-count-completed">0</span>
+              </div>
+              <div class="kanban-cards-container" id="kanban-cards-completed"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW: COURSES MANAGEMENT ================= -->
+        <section id="view-courses" class="view-section">
+          <div class="page-header">
+            <div class="page-title-group">
+              <h1>Course Management</h1>
+              <p class="page-subtitle">Organize enrolled courses, instructors, syllabi descriptions, and academic workload.</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn-primary" onclick="courses.openModal()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>Add Course</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Courses Grid -->
+          <div class="courses-grid" id="courses-grid-container">
+            <!-- Populated by courses.js -->
+          </div>
+        </section>
+
+        <!-- ================= VIEW: CALENDAR & DEADLINES ================= -->
+        <section id="view-calendar" class="view-section">
+          <div class="page-header">
+            <div class="page-title-group">
+              <h1>Calendar & Academic Deadlines</h1>
+              <p class="page-subtitle">Visualize assignment due dates, quiz milestones, and study schedules.</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn-secondary" onclick="calendar.setToday()">Today</button>
+              <div class="view-toggle-group">
+                <button class="view-toggle-btn active" id="btn-cal-month" onclick="calendar.switchMode('month')">Month</button>
+                <button class="view-toggle-btn" id="btn-cal-week" onclick="calendar.switchMode('week')">Week</button>
+              </div>
+              <button class="btn-primary" onclick="tasks.openModal()">+ Add Task</button>
+            </div>
+          </div>
+
+          <!-- Calendar Controls -->
+          <div class="calendar-controls">
+            <div class="cal-nav-group">
+              <button class="icon-btn" onclick="calendar.prevPeriod()" title="Previous">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <span class="cal-title" id="cal-month-year-label">November 2026</span>
+              <button class="icon-btn" onclick="calendar.nextPeriod()" title="Next">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+
+            <div style="font-size:0.8rem; color:var(--text-muted); display:flex; align-items:center; gap:1rem;">
+              <span style="display:flex;align-items:center;gap:0.3rem;"><span style="width:10px;height:10px;border-radius:2px;background:var(--primary);display:inline-block;"></span> Active Task</span>
+              <span style="display:flex;align-items:center;gap:0.3rem;"><span style="width:10px;height:10px;border-radius:2px;background:var(--danger);display:inline-block;"></span> Overdue</span>
+              <span style="display:flex;align-items:center;gap:0.3rem;"><span style="width:10px;height:10px;border-radius:2px;background:var(--success);display:inline-block;"></span> Done</span>
+            </div>
+          </div>
+
+          <!-- Calendar Grid Wrapper -->
+          <div class="calendar-wrapper">
+            <div class="calendar-grid-header">
+              <div class="cal-header-cell">Sun</div>
+              <div class="cal-header-cell">Mon</div>
+              <div class="cal-header-cell">Tue</div>
+              <div class="cal-header-cell">Wed</div>
+              <div class="cal-header-cell">Thu</div>
+              <div class="cal-header-cell">Fri</div>
+              <div class="cal-header-cell">Sat</div>
+            </div>
+            <div class="calendar-grid" id="calendar-days-grid">
+              <!-- Populated by calendar.js -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW: STUDY PLANNER & POMODORO ================= -->
+        <section id="view-study" class="view-section">
+          <div class="page-header">
+            <div class="page-title-group">
+              <h1>Study Planner & Pomodoro Timer</h1>
+              <p class="page-subtitle">Schedule focused study sessions, execute deep work with interval timers, and track habits.</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn-primary" onclick="studyPlanner.openModal()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>Schedule Session</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="study-planner-grid">
+            <!-- Left: Pomodoro Timer Interactive Card -->
+            <div class="pomodoro-card">
+              <div class="pomo-mode-tabs">
+                <button class="pomo-tab-btn active" id="pomo-tab-work" onclick="studyPlanner.setMode('work')">Work (25m)</button>
+                <button class="pomo-tab-btn" id="pomo-tab-short" onclick="studyPlanner.setMode('short')">Short Break (5m)</button>
+                <button class="pomo-tab-btn" id="pomo-tab-long" onclick="studyPlanner.setMode('long')">Long Break (15m)</button>
+              </div>
+
+              <!-- Circular Progress & Time Text -->
+              <div class="pomo-display">
+                <svg class="pomo-circle-svg" viewBox="0 0 220 220">
+                  <circle class="pomo-circle-bg" cx="110" cy="110" r="100"/>
+                  <circle class="pomo-circle-progress" id="pomo-progress-ring" cx="110" cy="110" r="100"/>
+                </svg>
+                <div class="pomo-time-text" id="pomo-timer-display">25:00</div>
+              </div>
+
+              <!-- Controls -->
+              <div class="pomo-controls">
+                <button class="btn-secondary" onclick="studyPlanner.resetTimer()" title="Reset Timer">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                </button>
+                <button class="pomo-btn-main" id="pomo-toggle-btn" onclick="studyPlanner.toggleTimer()">Start Focus</button>
+                <button class="btn-secondary" onclick="studyPlanner.skipTimer()" title="Skip Interval">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+                </button>
+              </div>
+
+              <div class="pomo-session-counter">
+                <span>Completed Cycles Today: </span><strong id="pomo-cycles-count" style="color:var(--primary);">0</strong>
+              </div>
+            </div>
+
+            <!-- Right: Study Sessions List & Schedule -->
+            <div class="study-schedule-col">
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    <span>Planned Study Sessions</span>
+                  </div>
+                  <span class="card-link" onclick="studyPlanner.openModal()">+ Schedule &rarr;</span>
+                </div>
+                <div class="card-body">
+                  <div class="task-list-mini" id="study-sessions-list">
+                    <!-- Populated by study-planner.js -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW: REPORTS & ANALYTICS ================= -->
+        <section id="view-analytics" class="view-section">
+          <div class="page-header">
+            <div class="page-title-group">
+              <h1>Reports & Academic Analytics</h1>
+              <p class="page-subtitle">Productivity trends, study hours tracking, and course performance metrics.</p>
+            </div>
+          </div>
+
+          <!-- Analytics Summary Cards -->
+          <div class="analytics-metrics">
+            <div class="metric-card">
+              <div class="metric-info">
+                <span class="metric-label">Completion Rate</span>
+                <span class="metric-value" id="analytics-rate">0%</span>
+                <span class="metric-subtext">Overall tasks resolved</span>
+              </div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-info">
+                <span class="metric-label">Total Study Logged</span>
+                <span class="metric-value" id="analytics-study-hours">0h</span>
+                <span class="metric-subtext">Across all sessions</span>
+              </div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-info">
+                <span class="metric-label">Active Courses</span>
+                <span class="metric-value" id="analytics-courses-count">0</span>
+                <span class="metric-subtext">Enrolled this term</span>
+              </div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-info">
+                <span class="metric-label">High Priority Load</span>
+                <span class="metric-value" id="analytics-high-priority">0</span>
+                <span class="metric-subtext">Critical assignments</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts Grid (Pure Canvas) -->
+          <div class="charts-grid">
+            <div class="chart-card">
+              <div class="chart-header">
+                <strong style="font-size:0.95rem;">Weekly Study Hours</strong>
+                <span style="font-size:0.75rem; color:var(--text-muted);">Last 7 Days</span>
+              </div>
+              <div class="chart-canvas-container">
+                <canvas id="chart-study-hours" class="report-chart"></canvas>
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-header">
+                <strong style="font-size:0.95rem;">Assignment Status Breakdown</strong>
+                <span style="font-size:0.75rem; color:var(--text-muted);">Completed vs Pending</span>
+              </div>
+              <div class="chart-canvas-container">
+                <canvas id="chart-completion-donut" class="report-chart"></canvas>
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-header">
+                <strong style="font-size:0.95rem;">Workload by Course</strong>
+                <span style="font-size:0.75rem; color:var(--text-muted);">Assignments per Course</span>
+              </div>
+              <div class="chart-canvas-container">
+                <canvas id="chart-course-workload" class="report-chart"></canvas>
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-header">
+                <strong style="font-size:0.95rem;">Priority Distribution</strong>
+                <span style="font-size:0.75rem; color:var(--text-muted);">High / Med / Low</span>
+              </div>
+              <div class="chart-canvas-container">
+                <canvas id="chart-priority-distribution" class="report-chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW: SETTINGS ================= -->
+        <section id="view-settings" class="view-section">
+          <div class="page-header">
+            <div class="page-title-group">
+              <h1>Settings & Preferences</h1>
+              <p class="page-subtitle">Configure student profile, notification preferences, themes, and manage backup data.</p>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <!-- Settings Navigation -->
+            <div class="settings-nav">
+              <button class="settings-nav-btn active" data-panel="profile" onclick="app.switchSettingsPanel('profile')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <span>Student Profile</span>
+              </button>
+              <button class="settings-nav-btn" data-panel="appearance" onclick="app.switchSettingsPanel('appearance')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                <span>Appearance & Theme</span>
+              </button>
+              <button class="settings-nav-btn" data-panel="notifications" onclick="app.switchSettingsPanel('notifications')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                <span>Notifications & Sound</span>
+              </button>
+              <button class="settings-nav-btn" data-panel="data" onclick="app.switchSettingsPanel('data')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                <span>Data & Backup</span>
+              </button>
+            </div>
+
+            <!-- Settings Panels -->
+            <div class="settings-panel-container">
+              <!-- Panel: Profile -->
+              <div class="settings-panel active" id="settings-panel-profile">
+                <h3 class="settings-section-title">Student Profile</h3>
+                <p class="settings-section-desc">Manage your academic identity, university, and weekly study targets.</p>
+                
+                <form id="profile-settings-form" onsubmit="app.saveProfileSettings(event)">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label">Full Name</label>
+                      <input type="text" id="setting-profile-name" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">University / College</label>
+                      <input type="text" id="setting-profile-uni" class="form-input" required>
+                    </div>
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label">Major / Field of Study</label>
+                      <input type="text" id="setting-profile-major" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Current Academic Level / Semester</label>
+                      <input type="text" id="setting-profile-semester" class="form-input" placeholder="e.g. Junior (Semester 5)">
+                    </div>
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label">Weekly Study Goal (Hours)</label>
+                      <input type="number" id="setting-profile-study-goal" class="form-input" min="1" max="80" step="1">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Target GPA</label>
+                      <input type="text" id="setting-profile-gpa" class="form-input" placeholder="3.90">
+                    </div>
+                  </div>
+
+                  <button type="submit" class="btn-primary" style="margin-top:0.5rem;">Save Profile</button>
+                </form>
+              </div>
+
+              <!-- Panel: Appearance -->
+              <div class="settings-panel" id="settings-panel-appearance">
+                <h3 class="settings-section-title">Appearance & Display</h3>
+                <p class="settings-section-desc">Customize theme modes and dashboard layout behavior.</p>
+
+                <div class="form-checkbox-row">
+                  <div>
+                    <strong style="font-size:0.875rem;">Dark Mode</strong>
+                    <p style="font-size:0.75rem; color:var(--text-muted);">Use a high-contrast dark theme optimized for night study sessions.</p>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="setting-darkmode-toggle" onchange="app.toggleTheme()">
+                    <span class="slider"></span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Panel: Notifications -->
+              <div class="settings-panel" id="settings-panel-notifications">
+                <h3 class="settings-section-title">Notification Preferences</h3>
+                <p class="settings-section-desc">Manage how and when TaskMaster alerts you regarding upcoming deadlines.</p>
+
+                <div class="form-checkbox-row">
+                  <div>
+                    <strong style="font-size:0.875rem;">Browser Push Notifications</strong>
+                    <p style="font-size:0.75rem; color:var(--text-muted);">Receive desktop push notifications when deadlines are within 24 hours.</p>
+                  </div>
+                  <button type="button" class="btn-secondary" onclick="notifications.requestBrowserPermission()">Request Permission</button>
+                </div>
+
+                <div class="form-checkbox-row">
+                  <div>
+                    <strong style="font-size:0.875rem;">Audio Alerts & Chimes</strong>
+                    <p style="font-size:0.75rem; color:var(--text-muted);">Play audio chime when Pomodoro cycles complete or tasks are checked off.</p>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="setting-sound-toggle" checked onchange="app.savePreferences()">
+                    <span class="slider"></span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Panel: Data & Backup -->
+              <div class="settings-panel" id="settings-panel-data">
+                <h3 class="settings-section-title">Data Backup & Migration</h3>
+                <p class="settings-section-desc">All your academic data is securely saved in your browser's LocalStorage. You can export or import at any time.</p>
+
+                <div style="display:flex; flex-wrap:wrap; gap:1rem; margin-bottom:2rem;">
+                  <button class="btn-secondary" onclick="app.exportBackupJSON()">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span>Download JSON Backup</span>
+                  </button>
+
+                  <label class="btn-secondary" style="cursor:pointer;">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    <span>Restore from JSON File</span>
+                    <input type="file" id="import-json-file" accept=".json" style="display:none;" onchange="app.importBackupJSON(event)">
+                  </label>
+
+                  <button class="btn-secondary" onclick="app.resetDemoData()">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                    <span>Reset Demo Data</span>
+                  </button>
+                </div>
+
+                <div style="border-top:1px solid var(--border-light); padding-top:1.5rem;">
+                  <h4 style="color:var(--danger); font-size:0.95rem; margin-bottom:0.25rem;">Danger Zone</h4>
+                  <p style="font-size:0.75rem; color:var(--text-muted); margin-bottom:0.75rem;">Permanently erase all courses, assignments, and study logs from browser storage.</p>
+                  <button class="btn-outline-danger" onclick="app.clearAllData()">Clear All Data</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- ================= MODALS ================= -->
+
+  <!-- Modal: Task Create / Edit -->
+  <div class="modal-overlay" id="task-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="task-modal-title">Create New Assignment</h3>
+        <button class="icon-btn" onclick="tasks.closeModal()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="task-modal-form" onsubmit="tasks.handleSubmit(event)">
+        <div class="modal-body">
+          <input type="hidden" id="task-form-id">
+          
+          <div class="form-group">
+            <label class="form-label">Task / Assignment Title *</label>
+            <input type="text" id="task-form-title" class="form-input" placeholder="e.g. Dynamic Programming Problem Set #4" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Course *</label>
+              <select id="task-form-course" class="form-select" required>
+                <!-- Populated by JS -->
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Task Type</label>
+              <select id="task-form-type" class="form-select">
+                <option value="assignment">Assignment</option>
+                <option value="exam">Exam</option>
+                <option value="quiz">Quiz</option>
+                <option value="project">Project</option>
+                <option value="reading">Reading</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Due Date *</label>
+              <input type="date" id="task-form-date" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Due Time</label>
+              <input type="time" id="task-form-time" class="form-input" value="23:59">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Priority</label>
+              <select id="task-form-priority" class="form-select">
+                <option value="high">High Priority</option>
+                <option value="medium" selected>Medium Priority</option>
+                <option value="low">Low Priority</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Status</label>
+              <select id="task-form-status" class="form-select">
+                <option value="pending" selected>Pending</option>
+                <option value="in-progress">In Progress</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Estimated Hours</label>
+              <input type="number" id="task-form-est" class="form-input" step="0.5" min="0.5" max="50" value="2">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Recurring</label>
+              <select id="task-form-recurring" class="form-select">
+                <option value="none">Does not repeat</option>
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly">Monthly</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Tags (comma separated)</label>
+            <input type="text" id="task-form-tags" class="form-input" placeholder="e.g. Coding, Lab, Final">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Description / Instructions</label>
+            <textarea id="task-form-desc" class="form-textarea" rows="3" placeholder="Add specific requirements, syllabus rubric notes, or submission links..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="tasks.closeModal()">Cancel</button>
+          <button type="submit" class="btn-primary" id="task-modal-submit-btn">Save Assignment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Course Create / Edit -->
+  <div class="modal-overlay" id="course-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="course-modal-title">Add New Course</h3>
+        <button class="icon-btn" onclick="courses.closeModal()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="course-modal-form" onsubmit="courses.handleSubmit(event)">
+        <div class="modal-body">
+          <input type="hidden" id="course-form-id">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Course Code *</label>
+              <input type="text" id="course-form-code" class="form-input" placeholder="e.g. CS 301" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Term / Semester</label>
+              <input type="text" id="course-form-term" class="form-input" value="Fall 2026">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Course Name *</label>
+            <input type="text" id="course-form-name" class="form-input" placeholder="e.g. Design & Analysis of Algorithms" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Instructor / Professor</label>
+            <input type="text" id="course-form-instructor" class="form-input" placeholder="e.g. Dr. Evelyn Reed">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Theme Color Accent</label>
+            <div style="display:flex; gap:0.5rem; align-items:center;">
+              <input type="color" id="course-form-color" value="#4F46E5" style="width:44px; height:38px; border-radius:6px; cursor:pointer;">
+              <span style="font-size:0.8rem; color:var(--text-muted);">Choose a visual accent color for calendar & tags.</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Course Description / Overview</label>
+            <textarea id="course-form-desc" class="form-textarea" rows="3" placeholder="Syllabus highlights, office hours, grading weightage..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="courses.closeModal()">Cancel</button>
+          <button type="submit" class="btn-primary" id="course-modal-submit-btn">Save Course</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Study Session Create / Edit -->
+  <div class="modal-overlay" id="study-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="study-modal-title">Schedule Study Session</h3>
+        <button class="icon-btn" onclick="studyPlanner.closeModal()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="study-modal-form" onsubmit="studyPlanner.handleSubmit(event)">
+        <div class="modal-body">
+          <input type="hidden" id="study-form-id">
+
+          <div class="form-group">
+            <label class="form-label">Session Topic / Title *</label>
+            <input type="text" id="study-form-title" class="form-input" placeholder="e.g. Solve dynamic programming recursion problems" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Course</label>
+            <select id="study-form-course" class="form-select">
+              <!-- Populated by JS -->
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Date *</label>
+              <input type="date" id="study-form-date" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Start Time</label>
+              <input type="time" id="study-form-time" class="form-input" value="14:00">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Duration (Minutes)</label>
+            <input type="number" id="study-form-duration" class="form-input" min="15" max="360" step="15" value="60" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Session Notes / Goals</label>
+            <textarea id="study-form-notes" class="form-textarea" rows="3" placeholder="Target chapters, practice exam questions, revision checklist..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="studyPlanner.closeModal()">Cancel</button>
+          <button type="submit" class="btn-primary">Save Session</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Keyboard Shortcuts Cheat Sheet -->
+  <div class="modal-overlay" id="shortcuts-modal">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Keyboard Shortcuts</h3>
+        <button class="icon-btn" onclick="app.closeShortcutsModal()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" style="font-size:0.875rem;">
+        <table style="width:100%; border-collapse:collapse;">
+          <tbody>
+            <tr style="border-bottom:1px solid var(--border-light);"><td style="padding:0.6rem 0;"><strong>N</strong></td><td style="color:var(--text-muted);">Quick create new task</td></tr>
+            <tr style="border-bottom:1px solid var(--border-light);"><td style="padding:0.6rem 0;"><strong>/</strong></td><td style="color:var(--text-muted);">Focus universal search bar</td></tr>
+            <tr style="border-bottom:1px solid var(--border-light);"><td style="padding:0.6rem 0;"><strong>D</strong></td><td style="color:var(--text-muted);">Switch to Dashboard view</td></tr>
+            <tr style="border-bottom:1px solid var(--border-light);"><td style="padding:0.6rem 0;"><strong>T</strong></td><td style="color:var(--text-muted);">Switch to Tasks view</td></tr>
+            <tr style="border-bottom:1px solid var(--border-light);"><td style="padding:0.6rem 0;"><strong>C</strong></td><td style="color:var(--text-muted);">Switch to Courses view</td></tr>
+            <tr style="border-bottom:1px solid var(--border-light);"><td style="padding:0.6rem 0;"><strong>L</strong></td><td style="color:var(--text-muted);">Switch to Calendar view</td></tr>
+            <tr style="border-bottom:1px solid var(--border-light);"><td style="padding:0.6rem 0;"><strong>S</strong></td><td style="color:var(--text-muted);">Switch to Study & Pomodoro</td></tr>
+            <tr style="border-bottom:1px solid var(--border-light);"><td style="padding:0.6rem 0;"><strong>?</strong></td><td style="color:var(--text-muted);">Show this shortcuts modal</td></tr>
+            <tr><td style="padding:0.6rem 0;"><strong>Esc</strong></td><td style="color:var(--text-muted);">Close active modal / popover</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Application Scripts -->
+  <script src="assets/js/storage.js?v=4"></script>
+  <script src="assets/js/notifications.js?v=4"></script>
+  <script src="assets/js/dashboard.js?v=4"></script>
+  <script src="assets/js/tasks.js?v=4"></script>
+  <script src="assets/js/courses.js?v=4"></script>
+  <script src="assets/js/calendar.js?v=4"></script>
+  <script src="assets/js/study-planner.js?v=4"></script>
+  <script src="assets/js/analytics.js?v=6"></script>
+  <script src="assets/js/app.js?v=4"></script>
+</body>
+</html>

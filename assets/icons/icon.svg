@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#4F46E5" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="128" fill="url(#grad)" />
+  <!-- Academic Cap & Checkmark Emblem -->
+  <g filter="url(#shadow)" fill="#FFFFFF">
+    <!-- Graduation Cap Top -->
+    <path d="M256 120 L416 195 L256 270 L96 195 Z" opacity="0.95"/>
+    <!-- Cap Underneath -->
+    <path d="M160 234 L160 300 C160 350 352 350 352 300 L352 234 L256 280 Z" fill="#EEF2FF"/>
+    <!-- Tassel -->
+    <path d="M400 205 L400 310 A12 12 0 1 1 384 310 L384 212 Z" fill="#FCD34D"/>
+    <!-- Checkmark inside Shield / Circle below -->
+    <circle cx="256" cy="380" r="56" fill="#10B981"/>
+    <path d="M236 380 L248 392 L278 362" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+</svg>
