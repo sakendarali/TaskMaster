@@ -44,6 +44,9 @@ class AppController {
       homePage.scrollTop = 0;
     }
     if (loginScreen) loginScreen.classList.add('hidden');
+    if (window.location.hash !== '#home') {
+      window.location.hash = 'home';
+    }
   }
 
   openLoginScreen() {
@@ -104,6 +107,7 @@ class AppController {
     if (homePage) homePage.classList.add('hidden');
     if (loginScreen) loginScreen.classList.add('hidden');
     this.loadProfile();
+    this.navigate('dashboard');
     if (window.notifications) {
       const name = window.storage?.getProfile()?.name || 'Sakendar Ali';
       window.notifications.showToast(`Signed in as ${name}`, 'success');
@@ -124,6 +128,7 @@ class AppController {
     const errEl = document.getElementById('login-error');
     if (errEl) errEl.hidden = true;
     this.toggleSidebar(false);
+    window.location.hash = 'home';
     if (window.notifications) {
       window.notifications.showToast('Signed out of demo session.', 'info');
     }
@@ -165,12 +170,27 @@ class AppController {
   setupRouting() {
     window.addEventListener('hashchange', () => {
       const hash = window.location.hash.replace('#', '');
+      const hasSession = !!localStorage.getItem(this.authKey);
+      if (hash === 'home') {
+        if (!hasSession) this.showHomePage();
+        else this.navigate('dashboard');
+        return;
+      }
+      if (!hasSession) {
+        if (window.location.hash !== '#home') window.location.hash = 'home';
+        return;
+      }
       if (hash) this.navigate(hash);
     });
 
     // Initial route
-    const initial = window.location.hash.replace('#', '') || 'dashboard';
-    this.navigate(initial);
+    const hasSession = !!localStorage.getItem(this.authKey);
+    if (!hasSession) {
+      window.location.hash = 'home';
+    } else {
+      const initial = window.location.hash.replace('#', '');
+      this.navigate(!initial || initial === 'home' ? 'dashboard' : initial);
+    }
 
     // Attach click listeners to sidebar links
     document.querySelectorAll('.sidebar-nav .nav-item').forEach(link => {
