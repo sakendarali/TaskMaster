@@ -36,15 +36,15 @@ class AppController {
     }
   }
 
-  showHomePage() {
+  showHomePage(preserveScroll = false) {
     const homePage = document.getElementById('home-page');
     const loginScreen = document.getElementById('login-screen');
     if (homePage) {
       homePage.classList.remove('hidden');
-      homePage.scrollTop = 0;
+      if (!preserveScroll) homePage.scrollTop = 0;
     }
     if (loginScreen) loginScreen.classList.add('hidden');
-    if (window.location.hash !== '#home') {
+    if (!preserveScroll && window.location.hash !== '#home') {
       window.location.hash = 'home';
     }
   }
@@ -168,12 +168,20 @@ class AppController {
   }
 
   setupRouting() {
+    const homeHashes = ['home', 'home-features', 'home-workflow', 'home-cta'];
+
     window.addEventListener('hashchange', () => {
       const hash = window.location.hash.replace('#', '');
       const hasSession = !!localStorage.getItem(this.authKey);
-      if (hash === 'home') {
-        if (!hasSession) this.showHomePage();
-        else this.navigate('dashboard');
+      if (homeHashes.includes(hash)) {
+        if (!hasSession) {
+          this.showHomePage(hash !== 'home');
+          if (hash !== 'home') {
+            document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        } else {
+          this.navigate('dashboard');
+        }
         return;
       }
       if (!hasSession) {
@@ -183,13 +191,32 @@ class AppController {
       if (hash) this.navigate(hash);
     });
 
+    // Smooth scrolling for Home Page anchor links
+    document.querySelectorAll('.home-nav-links a').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href') || '';
+        if (href.startsWith('#home-')) {
+          e.preventDefault();
+          const id = href.slice(1);
+          window.location.hash = id;
+          document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
     // Initial route
     const hasSession = !!localStorage.getItem(this.authKey);
+    const initial = window.location.hash.replace('#', '');
     if (!hasSession) {
-      window.location.hash = 'home';
+      if (homeHashes.includes(initial) && initial !== 'home') {
+        setTimeout(() => {
+          document.getElementById(initial)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 50);
+      } else {
+        window.location.hash = 'home';
+      }
     } else {
-      const initial = window.location.hash.replace('#', '');
-      this.navigate(!initial || initial === 'home' ? 'dashboard' : initial);
+      this.navigate(!initial || homeHashes.includes(initial) ? 'dashboard' : initial);
     }
 
     // Attach click listeners to sidebar links
