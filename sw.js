@@ -3,7 +3,7 @@
  * Enables offline execution and asset caching.
  */
 
-const CACHE_NAME = 'taskmaster-pwa-v8';
+const CACHE_NAME = 'taskmaster-pwa-v9';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
